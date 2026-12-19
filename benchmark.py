@@ -1,11 +1,3 @@
-"""benchmark.py: pengukuran untuk sheet 'Hasil Uji' (PIC: Anggota 4).
-
-Jalankan:  python benchmark.py
-Hasilnya dicetak ke layar dan disimpan ke hasil_benchmark.csv (kolomnya mengikuti sheet Hasil Uji,
-jadi bisa langsung di-copy-paste).
-
-Definisi metrik ada di sheet Pengaturan. Waktu = rata-rata 50 kali jalan, tanpa rendering.
-"""
 import csv
 from time import perf_counter
 
@@ -20,8 +12,7 @@ RUNS = 50
 
 
 def benchmark_one(fn, grid, start, event, runs=RUNS):
-    """Jalankan `fn` sebanyak `runs` kali, kembalikan SearchResult dengan runtime_ms = rata-rata."""
-    hasil = fn(grid, start, event)           # satu kali untuk mengambil metrik
+    hasil = fn(grid, start, event)
     t0 = perf_counter()
     for _ in range(runs):
         fn(grid, start, event)
@@ -32,7 +23,6 @@ def benchmark_one(fn, grid, start, event, runs=RUNS):
 def run_all(csv_path="hasil_benchmark.csv"):
     baris = []
     for sid, sc in load_scenarios().items():
-        # S6 diukur pada kondisi SETELAH blokade baru muncul
         grid = grid_from_scenario(sc, include_susulan=True)
         start = tuple(sc["start"])
         for nama, fn in ALGORITMA.items():
@@ -42,18 +32,30 @@ def run_all(csv_path="hasil_benchmark.csv"):
                 print(f"{sid} {nama}: belum diimplementasi")
                 continue
             baris.append([sid, sc["nama"], sc["event"], nama, "Ya" if h.found else "Tidak",
-                          h.total_cost if h.found else "", h.path_length if h.found else "",
-                          h.hazard_cells if h.found else "", h.expanded, round(h.runtime_ms, 3)])
+                        h.total_cost if h.found else "", h.path_length if h.found else "",
+                        h.hazard_cells if h.found else "", h.expanded, round(h.runtime_ms, 3)])
     kepala = ["ID", "Skenario", "Jenis kejadian", "Algoritma", "Rute ditemukan?", "Total biaya",
-              "Panjang jalur (kotak)", "Kotak bahaya dilalui", "Kotak diperiksa", "Rata-rata waktu (ms)"]
+            "Panjang jalur (kotak)", "Kotak bahaya dilalui", "Kotak diperiksa", "Rata-rata waktu (ms)"]
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(kepala)
         w.writerows(baris)
     for b in baris:
         print(" | ".join(str(x) for x in b))
-    # TODO (opsional): cetak ringkasan rata-rata per algoritma untuk bahan slide hasil uji.
+        cetak_ringkasan(baris)
 
+def cetak_ringkasan(baris):
+    print("\nRingkasan per algoritma (skenario dengan rute):")
+    print("Algoritma | Rata-rata biaya | Rata-rata kotak diperiksa | Rata-rata waktu (ms)")
+    for nama in ALGORITMA:
+        data = [b for b in baris if b[3] == nama and b[4] == "Ya"]
+        if not data:
+            continue
+        n = len(data)
+        biaya = sum(b[5] for b in data) / n
+        diperiksa = sum(b[8] for b in data) / n
+        waktu = sum(b[9] for b in data) / n
+        print(f"{nama} | {biaya:.2f} | {diperiksa:.1f} | {waktu:.3f}")
 
 if __name__ == "__main__":
     run_all()
