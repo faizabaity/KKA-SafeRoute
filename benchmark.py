@@ -42,7 +42,7 @@ def run_all(csv_path="hasil_benchmark.csv"):
         w.writerows(baris)
     for b in baris:
         print(" | ".join(str(x) for x in b))
-        cetak_ringkasan(baris)
+    cetak_ringkasan(baris)
 
 def cetak_ringkasan(baris):
     print("\nRingkasan per algoritma (skenario dengan rute):")
