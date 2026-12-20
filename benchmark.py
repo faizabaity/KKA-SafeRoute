@@ -1,3 +1,9 @@
+"""benchmark.py: pengukuran untuk sheet 'Hasil Uji' (PIC: Anggota 4).
+
+Jalankan:  python benchmark.py
+Hasilnya dicetak ke layar dan disimpan ke hasil_benchmark.csv (kolomnya mengikuti sheet Hasil Uji).
+Waktu = rata-rata 50 kali jalan, tanpa menggambar peta.
+"""
 import csv
 from time import perf_counter
 
@@ -12,6 +18,7 @@ RUNS = 50
 
 
 def benchmark_one(fn, grid, start, event, runs=RUNS):
+    """Jalankan `fn` sebanyak `runs` kali, kembalikan SearchResult dengan runtime_ms = rata-rata."""
     hasil = fn(grid, start, event)
     t0 = perf_counter()
     for _ in range(runs):
@@ -21,6 +28,7 @@ def benchmark_one(fn, grid, start, event, runs=RUNS):
 
 
 def run_all(csv_path="hasil_benchmark.csv"):
+    """Jalankan keempat algoritma di semua skenario, simpan ke CSV, lalu cetak hasil dan ringkasan."""
     baris = []
     for sid, sc in load_scenarios().items():
         grid = grid_from_scenario(sc, include_susulan=True)
@@ -45,6 +53,7 @@ def run_all(csv_path="hasil_benchmark.csv"):
     cetak_ringkasan(baris)
 
 def cetak_ringkasan(baris):
+    """Cetak rata-rata biaya, kotak diperiksa, dan waktu per algoritma (hanya skenario yang punya rute)."""
     print("\nRingkasan per algoritma (skenario dengan rute):")
     print("Algoritma | Rata-rata biaya | Rata-rata kotak diperiksa | Rata-rata waktu (ms)")
     for nama in ALGORITMA:

@@ -1,8 +1,19 @@
+"""dijkstra.py: algoritma Dijkstra 
+
+Ide: seperti A*, tetapi hanya memakai g(n), tanpa heuristik. Mengambil kotak dengan total biaya
+terkecil dari start. Hasilnya optimal, tetapi biasanya memeriksa lebih banyak kotak daripada A*.
+Dijkstra sama dengan A* dengan h(n) = 0.
+"""
 from heapq import heappop, heappush
 from cost import step_cost
 from search_common import make_result, reconstruct_path
 
 def dijkstra(grid, start, event="normal"):
+    """Cari rute berbiaya terkecil dari `start` ke titik kumpul terdekat. Kembalikan SearchResult.
+
+    Heap berisi (g, urutan_masuk, kotak). Kotak dengan g terkecil diambil lebih dulu.
+    Tujuan diuji saat kotak diambil, dan entri usang (g lebih besar dari g_cost) dilewati.
+    """
     if not grid.is_passable(start):
         return make_result(grid, event, [], [])
     

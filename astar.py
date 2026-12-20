@@ -12,6 +12,11 @@ from search_common import heuristic, make_result, reconstruct_path
 
 
 def astar(grid, start, event="normal"):
+    """Cari rute berbiaya terkecil dari `start` ke titik kumpul terdekat. Kembalikan SearchResult.
+
+    Heap berisi (f, urutan_masuk, kotak) dengan f = g + h. Kotak dengan f terkecil diambil lebih dulu.
+    Tujuan diuji saat kotak diambil, dan entri usang (g lebih besar dari g_cost) dilewati.
+    """
      # TODO 1: titik awal harus bisa dilewati
     if not grid.is_passable(start):
         return make_result(grid, event, [], [])

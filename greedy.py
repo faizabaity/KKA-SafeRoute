@@ -1,3 +1,8 @@
+"""greedy.py: Greedy Best-First Search
+
+Ide: hanya melihat h(n), jarak perkiraan ke tujuan, dan mengabaikan biaya yang sudah dikeluarkan.
+Cepat, tetapi tidak menjamin rute optimal dan bisa tertipu jebakan berbentuk U (skenario S4).
+"""
 from heapq import heappop, heappush
 
 from cost import step_cost
@@ -5,6 +10,11 @@ from search_common import heuristic, make_result, reconstruct_path
 
 
 def greedy(grid, start, event="normal"):
+    """Cari rute ke titik kumpul dengan selalu mengambil kotak yang tampak paling dekat.
+
+    Heap berisi (h, urutan_masuk, kotak). Setiap kotak hanya dimasukkan sekali, tanpa
+    memperbarui biaya. Total biaya rute tetap dihitung oleh make_result agar bisa dibandingkan.
+    """
     if not grid.is_passable(start):
         return make_result(grid, event, [], [])
     
