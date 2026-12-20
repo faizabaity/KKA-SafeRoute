@@ -88,7 +88,7 @@ grid.marks = dict(st.session_state["tanda"])
 
 # ---------- Sidebar ----------
 st.sidebar.subheader("Opsi")
-event = st.sidebar.selectbox("Jenis Kejadian", EVENTS, key="event")
+event = st.sidebar.selectbox("Jenis Kejadian", EVENTS, key="event", format_func=str.capitalize)
 algo = st.sidebar.selectbox("Algoritma Ditampilkan", list(ALGORITMA))
 st.sidebar.subheader("Posisi Awal")
 st.sidebar.number_input("Baris", 0, grid.height - 1, key="start_r")
@@ -97,7 +97,7 @@ st.sidebar.number_input("Kolom", 0, grid.width - 1, key="start_c")
 st.sidebar.subheader("Tandai Kotak")
 mr = st.sidebar.number_input("Baris", 0, grid.height - 1, 0, key="mark_r")
 mc = st.sidebar.number_input("Kolom", 0, grid.width - 1, 0, key="mark_c")
-kondisi = st.sidebar.selectbox("Kondisi", ["Aman (hapus tanda)", BAHAYA, TERBLOKIR])
+kondisi = st.sidebar.selectbox("Kondisi", ["Aman (hapus tanda)", BAHAYA, TERBLOKIR], format_func=str.capitalize)
 if st.sidebar.button("Terapkan Tanda"):
     cell = (int(mr), int(mc))
     if grid.tile(cell) == WALL:

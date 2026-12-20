@@ -19,7 +19,7 @@ import json
 from pathlib import Path
 
 WALL, FLOOR, GLASS, EXIT = "#", ".", "G", "E"
-BAHAYA, TERBLOKIR = "Bahaya", "Terblokir"
+BAHAYA, TERBLOKIR = "bahaya", "terblokir"
 
 # Urutan tetangga dibuat tetap agar hasil selalu sama (penting untuk tie-break).
 ARAH = [(-1, 0), (0, 1), (1, 0), (0, -1)]  # atas, kanan, bawah, kiri
