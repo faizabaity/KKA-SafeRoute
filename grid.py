@@ -50,7 +50,7 @@ class Grid:
     def is_passable(self, cell):
         """True jika kotak ada di dalam peta, bukan dinding, dan tidak terblokir."""
         return (self.in_bounds(cell)
-                and self.tile(cell) != WALL
+                and self.tile(cell) not in (WALL, GLASS)
                 and self.marks.get(cell) != TERBLOKIR)
 
     def neighbors(self, cell):
