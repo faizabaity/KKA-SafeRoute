@@ -12,25 +12,33 @@ from search_common import heuristic, make_result, reconstruct_path
 
 
 def astar(grid, start, event="normal"):
-    """Cari rute berbiaya terkecil dari `start` ke titik kumpul terdekat. Kembalikan SearchResult."""
-    # TODO 1. Jika start tidak bisa dilewati, kembalikan make_result(grid, event, [], []).
-    # TODO 2. Siapkan:
-    #           - open list: heap berisi (f, urutan_masuk, kotak). `urutan_masuk` adalah penghitung
-    #             yang terus bertambah, dipakai sebagai tie-break agar hasil selalu sama.
-    #           - g_cost = {start: 0}      biaya terbaik yang sudah diketahui ke tiap kotak
-    #           - came_from = {start: None}
-    #           - explored = []            kotak yang di-expand, berurutan
-    # TODO 3. Selama open list tidak kosong:
-    #           a. ambil kotak dengan f terkecil (heappop)
-    #           b. jika kotak itu titik kumpul: return make_result(grid, event, reconstruct_path(...), explored)
-    #           c. jika entri itu usang (g-nya lebih besar dari g_cost[kotak]), lewati saja
-    #           d. tambahkan kotak ke explored
-    #           e. untuk setiap tetangga: g_baru = g_cost[kotak] + step_cost(grid, tetangga, event)
-    #              jika tetangga belum punya g_cost atau g_baru lebih kecil:
-    #                  perbarui g_cost dan came_from, lalu heappush dengan f = g_baru + heuristic(tetangga, grid.goals)
-    # TODO 4. Open list habis tanpa menemukan tujuan: return make_result(grid, event, [], explored)
-    #
-    # Jebakan umum:
-    #   - Uji tujuan saat kotak DIAMBIL dari heap, bukan saat dimasukkan.
-    #   - Jangan hitung kotak tujuan sebagai expanded (sama seperti di bfs.py).
-    raise NotImplementedError("A* belum diimplementasi")
+     # TODO 1: titik awal harus bisa dilewati
+    if not grid.is_passable(start):
+        return make_result(grid, event, [], [])
+
+    # TODO 2: siapkan struktur data
+    goals = set(grid.goals)
+    urutan = 0                                           # penghitung untuk tie-break
+    open_list = [(heuristic(start, grid.goals), urutan, start)]
+    g_cost = {start: 0}
+    came_from = {start: None}
+    explored = []
+
+    # TODO 3: ambil kotak dengan f terkecil sampai tujuan ditemukan
+    while open_list:
+        f, _, cell = heappop(open_list)                 # a. f terkecil
+        if cell in goals:                               # b. uji tujuan saat DIAMBIL
+            return make_result(grid, event, reconstruct_path(came_from, cell), explored)
+        if f - heuristic(cell, grid.goals) > g_cost[cell]:
+            continue                                    # c. entri usang, sudah ada jalur lebih murah
+        explored.append(cell)                           # d. kotak ini di-expand
+        for nb in grid.neighbors(cell):                 # e. periksa tetangga
+            g_baru = g_cost[cell] + step_cost(grid, nb, event)
+            if nb not in g_cost or g_baru < g_cost[nb]:
+                g_cost[nb] = g_baru
+                came_from[nb] = cell
+                urutan += 1
+                heappush(open_list, (g_baru + heuristic(nb, grid.goals), urutan, nb))
+
+    # TODO 4: open list habis, tidak ada rute
+    return make_result(grid, event, [], explored)
