@@ -17,15 +17,15 @@ def astar(grid, start, event="normal"):
     Heap berisi (f, urutan_masuk, kotak) dengan f = g + h. Kotak dengan f terkecil diambil lebih dulu.
     Tujuan diuji saat kotak diambil, dan entri usang (g lebih besar dari g_cost) dilewati.
     """
-     # titik awal harus bisa dilewati
-    if not grid.is_passable(start):
+    # titik awal harus bisa dilewati
+    if not grid.is_passable(start) or not grid.goals:
         return make_result(grid, event, [], [])
 
     # siapkan struktur data
     goals = set(grid.goals)
     urutan = 0                                           # penghitung untuk tie-break
     open_list = [(heuristic(start, grid.goals), urutan, start)]
-    g_cost = {start: 0}
+    g_cost = {start: 0.0}
     came_from = {start: None}
     explored = []
 
