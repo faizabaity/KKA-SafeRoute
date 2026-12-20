@@ -128,7 +128,11 @@ if st.sidebar.button("Tambah Blokade Susulan", disabled=not ada_susulan, help="H
 
 # ---------- Halaman utama ----------
 st.title("SafeRoute: Campus Emergency Evacuation Route")
-st.caption(f"Skenario {pilihan}: {sc['nama']}. Jenis kejadian: {event}. Algoritma: {algo}")
+st.caption(
+    f"**Skenario:** {pilihan}: {sc['nama']}  \n"
+    f"**Jenis kejadian:** {event}  \n"
+    f"**Algoritma:** {algo}"
+)
 if st.session_state.get("rute_lama"):
     st.info("Blokade susulan ditambahkan. Garis putus-putus = rute sebelumnya, garis biru = rute baru.")
 
