@@ -1,0 +1,16 @@
+[theme]
+primaryColor = "#a28565"
+font = "Poppins:https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Poppins:https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap, sans-serif"
+codeFont = "monospace"
+baseFontSize = 16
+
+[theme.light]
+backgroundColor = "#faf7f0"
+secondaryBackgroundColor = "#F7F7F7"
+textColor = "#331b0d"
+
+[theme.dark]
+backgroundColor = "#331b0d"
+secondaryBackgroundColor = "#272321"
+textColor = "#faf7f0"
