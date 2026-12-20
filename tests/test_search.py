@@ -41,10 +41,10 @@ def jalankan(fn, grid, start, event):
 def test_biaya_langkah():
     sc = SKENARIO["S2"]
     g = grid_from_scenario(sc)
-    assert step_cost(g, (4, 8), "normal") == BIAYA_AMAN
-    assert step_cost(g, (6, 7), "normal") == BIAYA_BAHAYA
-    assert step_cost(g, (6, 7), "kebakaran") == BIAYA_BAHAYA + TAMBAHAN_KEBAKARAN
-    assert step_cost(g, (4, 8), "gempa") == BIAYA_AMAN + TAMBAHAN_GEMPA   # (4,8) bersebelahan dengan kaca
+    assert step_cost(g, (7, 12), "normal") == BIAYA_AMAN
+    assert step_cost(g, (6, 5), "normal") == BIAYA_BAHAYA
+    assert step_cost(g, (6, 5), "kebakaran") == BIAYA_BAHAYA + TAMBAHAN_KEBAKARAN
+    assert step_cost(g, (2, 23), "gempa") == BIAYA_AMAN + TAMBAHAN_GEMPA   # (2,23) bersebelahan dengan kaca
 
 
 def test_bfs_menemukan_rute_valid_di_s1():
