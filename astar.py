@@ -1,4 +1,4 @@
-"""astar.py: algoritma A* (PIC: Anggota 1).
+"""astar.py: algoritma A*.
 
 Ide: A* mengambil kotak dengan f(n) = g(n) + h(n) terkecil.
     g(n): total biaya sebenarnya dari start sampai n (pakai step_cost)
@@ -17,11 +17,11 @@ def astar(grid, start, event="normal"):
     Heap berisi (f, urutan_masuk, kotak) dengan f = g + h. Kotak dengan f terkecil diambil lebih dulu.
     Tujuan diuji saat kotak diambil, dan entri usang (g lebih besar dari g_cost) dilewati.
     """
-     # TODO 1: titik awal harus bisa dilewati
+     # titik awal harus bisa dilewati
     if not grid.is_passable(start):
         return make_result(grid, event, [], [])
 
-    # TODO 2: siapkan struktur data
+    # siapkan struktur data
     goals = set(grid.goals)
     urutan = 0                                           # penghitung untuk tie-break
     open_list = [(heuristic(start, grid.goals), urutan, start)]
@@ -29,7 +29,7 @@ def astar(grid, start, event="normal"):
     came_from = {start: None}
     explored = []
 
-    # TODO 3: ambil kotak dengan f terkecil sampai tujuan ditemukan
+    # ambil kotak dengan f terkecil sampai tujuan ditemukan
     while open_list:
         f, _, cell = heappop(open_list)                 # a. f terkecil
         if cell in goals:                               # b. uji tujuan saat DIAMBIL
@@ -45,5 +45,5 @@ def astar(grid, start, event="normal"):
                 urutan += 1
                 heappush(open_list, (g_baru + heuristic(nb, grid.goals), urutan, nb))
 
-    # TODO 4: open list habis, tidak ada rute
+    # open list habis, tidak ada rute
     return make_result(grid, event, [], explored)

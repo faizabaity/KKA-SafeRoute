@@ -1,4 +1,4 @@
-"""benchmark.py: pengukuran untuk sheet 'Hasil Uji' (PIC: Anggota 4).
+"""benchmark.py: pengukuran untuk sheet 'Hasil Uji'.
 
 Jalankan:  python benchmark.py
 Hasilnya dicetak ke layar dan disimpan ke hasil_benchmark.csv (kolomnya mengikuti sheet Hasil Uji).

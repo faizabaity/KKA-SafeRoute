@@ -2,11 +2,11 @@
 
 KONTRAK API (semua algoritma harus mengikutinya):
 
-    hasil = nama_algoritma(grid, start, event="normal")  ->  SearchResult
+    hasil = nama_algoritma(grid, start, event="Normal")  ->  SearchResult
 
     grid   : objek Grid (lihat grid.py). Titik kumpul ada di grid.goals.
     start  : tuple (baris, kolom)
-    event  : "normal" | "kebakaran" | "gempa"
+    event  : "Normal" | "Kebakaran" | "Gempa"
 
 Kalau tidak ada rute, kembalikan SearchResult dengan found=False (jangan raise error).
 """

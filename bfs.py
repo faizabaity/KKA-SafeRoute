@@ -1,4 +1,4 @@
-"""bfs.py: Breadth-First Search (PIC: Anggota 1). CONTOH LENGKAP, pelajari polanya.
+"""bfs.py: Breadth-First Search
 
 BFS memeriksa kotak per lapisan jarak (antrean FIFO). Hasilnya jalur dengan LANGKAH paling sedikit,
 tetapi BFS mengabaikan biaya, jadi belum tentu berbiaya paling kecil. Itulah yang dibandingkan

@@ -1,4 +1,4 @@
-"""grid.py: model peta SafeRoute (PIC: Anggota 2).
+"""grid.py: model peta SafeRoute.
 
 Satu model peta: grid, setiap kotak adalah simpul graf.
 
@@ -9,8 +9,8 @@ Simbol peta (di scenarios.json):
     E  titik kumpul (tujuan evakuasi)
 
 Kondisi kotak yang ditandai pengguna disimpan terpisah di `Grid.marks`:
-    "bahaya"     boleh dilewati, tetapi mahal
-    "terblokir"  tidak bisa dilewati
+    "Bahaya"     boleh dilewati, tetapi mahal
+    "Terblokir"  tidak bisa dilewati
     (kotak tanpa tanda dianggap aman)
 
 Koordinat selalu (baris, kolom), dihitung dari 0 di pojok kiri atas.
@@ -19,7 +19,7 @@ import json
 from pathlib import Path
 
 WALL, FLOOR, GLASS, EXIT = "#", ".", "G", "E"
-BAHAYA, TERBLOKIR = "bahaya", "terblokir"
+BAHAYA, TERBLOKIR = "Bahaya", "Terblokir"
 
 # Urutan tetangga dibuat tetap agar hasil selalu sama (penting untuk tie-break).
 ARAH = [(-1, 0), (0, 1), (1, 0), (0, -1)]  # atas, kanan, bawah, kiri
@@ -75,7 +75,6 @@ class Grid:
 
     def mark(self, cell, kondisi):
         """Tandai kotak. kondisi: BAHAYA, TERBLOKIR, atau None untuk menghapus tanda (aman)."""
-        # TODO (opsional): tolak penandaan pada dinding.
         if kondisi is None:
             self.marks.pop(cell, None)
         else:
